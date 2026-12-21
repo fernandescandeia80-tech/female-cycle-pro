@@ -1,14 +1,26 @@
-
 {
-  "name": "Female Cycle Pro - Saúde Feminina",
-  "short_name": "Female Cycle Pro",
-  "description": "Acompanha o teu ciclo menstrual e bem-estar.",
-  "start_url": "./index.html",
+  "id": "./",
+  "name": "Female Cycle Pro",
+  "short_name": "Female Cycle",
+  "description": "Aplicação gratuita de acompanhamento do ciclo menstrual e bem-estar feminino.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#fff9fc",
-  "theme_color": "#d85b9c",
-  "lang": "pt-AO",
-  "icons": []
+  "orientation": "portrait",
+  "background_color": "#fff5fa",
+  "theme_color": "#d76ba8",
+ "icons": [
+  {
+    "src": "./icons-192.png",
+    "sizes": "192x192",
+    "type": "image/png",
+    "purpose": "any"
+  },
+  {
+    "src": "./icons-512.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any"
+  }
+]
 }
