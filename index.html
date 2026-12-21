@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d85b9c">
+
+    <meta name="description" content="Female Cycle Pro - Aplicação gratuita de acompanhamento do ciclo menstrual e bem-estar feminino.">
+
+    <title>Female Cycle Pro | Saúde Feminina</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✿</div>
+
+            <div>
+                <h2>Female Cycle Pro</h2>
+                <span>Women's Wellness</span>
+            </div>
+        </div>
+
+        <nav>
+            <button type="button" class="nav-item active" data-section="dashboard">
+                ⌂ <span>Início</span>
+            </button>
+
+            <button type="button" class="nav-item" data-section="calendar">
+                ▦ <span>Calendário</span>
+            </button>
+
+            <button type="button" class="nav-item" data-section="symptoms">
+                ♡ <span>Sintomas</span>
+            </button>
+
+            <button type="button" class="nav-item" data-section="statistics">
+                ◷ <span>Estatísticas</span>
+            </button>
+
+            <button type="button" class="nav-item" data-section="profile">
+                ⚙ <span>Meu perfil</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="privacy-note">
+                <span>🔒</span>
+                <p>Os teus dados são guardados localmente neste dispositivo.</p>
+            </div>
+
+            <span class="version">Female Cycle Pro v2.0</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <span class="welcome">BEM-VINDA À FEMALE CYCLE PRO</span>
+                <h1 id="pageTitle">O teu espaço de bem-estar 🌸</h1>
+            </div>
+
+            <div class="top-actions">
+                <span class="today-date" id="todayDate"></span>
+                <div class="avatar">F</div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="hero-card">
+
+                <div class="hero-content">
+
+                    <span class="hero-label">O TEU CICLO ATUAL</span>
+
+                    <h2 id="cycleDay">Dia 1</h2>
+
+                    <p id="cycleMessage">
+                        A acompanhar o teu ciclo.
+                    </p>
+
+                    <button type="button" class="primary-button" onclick="openSection('calendar')">
+                        Ver calendário →
+                    </button>
+
+                </div>
+
+                <div class="cycle-visual">
+
+                    <div class="cycle-circle">
+
+                        <div>
+                            <strong id="daysLeft">--</strong>
+                            <span>dias até à<br>próxima previsão</span>
+                        </div>
+
+                    </div>
+
+                    <span class="flower">✿</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>O teu resumo</h2>
+                    <p>Informações sobre o teu ciclo.</p>
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon pink">🌸</div>
+                    <span>Próxima menstruação</span>
+                    <h3 id="nextPeriod">--</h3>
+                    <small>Data estimada</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">💜</div>
+                    <span>Janela fértil</span>
+                    <h3 id="fertileDate">--</h3>
+                    <small>Estimativa</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon peach">🌙</div>
+                    <span>Duração do ciclo</span>
+                    <h3 id="cycleLength">28 dias</h3>
+                    <small>Configuração atual</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon lavender">♡</div>
+                    <span>Duração menstrual</span>
+                    <h3 id="periodLength">5 dias</h3>
+                    <small>Configuração atual</small>
+                </div>
+
+            </div>
+
+
+            <div class="bottom-grid">
+
+                <!-- MOOD -->
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>Registo rápido</h3>
+                            <p>Como te sentes hoje?</p>
+                        </div>
+
+                        <span>♡</span>
+
+                    </div>
+
+
+                    <div class="mood-options">
+
+                        <button type="button" onclick="selectMood('Feliz',this)">
+                            😊<small>Feliz</small>
+                        </button>
+
+                        <button type="button" onclick="selectMood('Normal',this)">
+                            😐<small>Normal</small>
+                        </button>
+
+                        <button type="button" onclick="selectMood('Triste',this)">
+                            😔<small>Triste</small>
+                        </button>
+
+                        <button type="button" onclick="selectMood('Cansada',this)">
+                            😴<small>Cansada</small>
+                        </button>
+
+                        <button type="button" onclick="selectMood('Ansiosa',this)">
+                            😰<small>Ansiosa</small>
+                        </button>
+
+                    </div>
+
+                    <button type="button" class="secondary-button" onclick="openSection('symptoms')">
+                        Registar sintomas
+                    </button>
+
+                </div>
+
+
+                <!-- DAILY MESSAGE -->
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>O teu acompanhamento</h3>
+                            <p>Uma pequena mensagem para ti.</p>
+                        </div>
+
+                        <span>✨</span>
+
+                    </div>
+
+
+                    <div class="daily-message">
+
+                        <div class="message-icon">🌷</div>
+
+                        <p>
+                            Cuida de ti, respeita o teu corpo e lembra-te
+                            de que cada ciclo é único.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CALENDAR -->
+
+        <section id="calendar" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Calendário menstrual</h2>
+                    <p>Acompanha o teu ciclo dia após dia.</p>
+                </div>
+
+            </div>
+
+
+            <div class="content-card calendar-card">
+
+                <div class="calendar-header">
+
+                    <button type="button" onclick="changeMonth(-1)">‹</button>
+
+                    <h3 id="monthTitle"></h3>
+
+                    <button type="button" onclick="changeMonth(1)">›</button>
+
+                </div>
+
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+
+
+                <div class="legend">
+
+                    <span>
+                        <i class="legend-dot period-dot"></i>
+                        Menstruação
+                    </span>
+
+                    <span>
+                        <i class="legend-dot fertile-dot"></i>
+                        Janela fértil
+                    </span>
+
+                    <span>
+                        <i class="legend-dot ovulation-dot"></i>
+                        Ovulação estimada
+                    </span>
+
+                    <span>
+                        <i class="legend-dot today-dot"></i>
+                        Hoje
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- REGISTER PERIOD -->
+
+            <div class="content-card register-card">
+
+                <h3>Registar menstruação</h3>
+
+                <p>
+                    Indica o primeiro dia da tua menstruação.
+                </p>
+
+                <label for="lastPeriodInput">
+                    Data de início
+                </label>
+
+                <input
+                    type="date"
+                    id="lastPeriodInput"
+                >
+
+                <button type="button" class="primary-button" onclick="savePeriod()">
+                    Guardar registo
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SYMPTOMS -->
+
+        <section id="symptoms" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Diário feminino</h2>
+                    <p>Regista os sinais e sintomas do teu corpo.</p>
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h3>Como te sentes hoje?</h3>
+
+
+                <div class="symptom-grid" id="symptomOptions">
+
+                    <button type="button" class="symptom-option" data-value="Cólicas">
+                        🌡️ Cólicas
+                    </button>
+
+                    <button type="button" class="symptom-option" data-value="Dor de cabeça">
+                        🤕 Dor de cabeça
+                    </button>
+
+                    <button type="button" class="symptom-option" data-value="Inchaço">
+                        🫧 Inchaço
+                    </button>
+
+                    <button type="button" class="symptom-option" data-value="Acne">
+                        ✨ Acne
+                    </button>
+
+                    <button type="button" class="symptom-option" data-value="Cansaço">
+                        😴 Cansaço
+                    </button>
+
+                    <button type="button" class="symptom-option" data-value="Sensibilidade mamária">
+                        💗 Sensibilidade mamária
+                    </button>
+
+                    <button type="button" class="symptom-option" data-value="Alteração de humor">
+                        🎭 Alteração de humor
+                    </button>
+
+                    <button type="button" class="symptom-option" data-value="Dor lombar">
+                        🌸 Dor lombar
+                    </button>
+
+                </div>
+
+
+                <label for="symptomNotes">
+                    Observações adicionais
+                </label>
+
+                <textarea
+                    id="symptomNotes"
+                    placeholder="Escreve como te estás a sentir..."
+                ></textarea>
+
+
+                <button type="button" class="primary-button" onclick="saveSymptoms()">
+                    Guardar diário
+                </button>
+
+            </div>
+
+
+            <!-- SYMPTOM HISTORY -->
+
+            <div class="content-card history-card">
+
+                <h3>Histórico de sintomas</h3>
+
+                <div id="symptomHistory"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- STATISTICS -->
+
+        <section id="statistics" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>As tuas estatísticas</h2>
+                    <p>Conhece melhor os padrões do teu ciclo.</p>
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS CARDS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon pink">📅</div>
+
+                    <span>Ciclo configurado</span>
+
+                    <h3 id="statCycle">28 dias</h3>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">🌸</div>
+
+                    <span>Menstruação</span>
+
+                    <h3 id="statPeriod">5 dias</h3>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon peach">📝</div>
+
+                    <span>Registos de sintomas</span>
+
+                    <h3 id="totalSymptoms">0</h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- CYCLE CHART -->
+
+            <div class="content-card chart-card">
+
+                <h3>Evolução dos teus ciclos</h3>
+
+                <p>
+                    Visualiza a duração dos ciclos registados.
+                </p>
+
+                <canvas
+                    id="cycleChart"
+                    width="700"
+                    height="250"
+                ></canvas>
+
+            </div>
+
+
+            <!-- CYCLE INFORMATION -->
+
+            <div class="content-card">
+
+                <h3>Compreende o teu ciclo</h3>
+
+                <p class="statistics-text">
+                    A duração do ciclo é calculada a partir do primeiro dia
+                    de uma menstruação até ao primeiro dia da seguinte.
+                    Os valores apresentados são estimativas e podem variar.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PROFILE -->
+
+        <section id="profile" class="page">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>O meu perfil</h2>
+                    <p>Personaliza a tua experiência.</p>
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE INFORMATION -->
+
+            <div class="content-card profile-card">
+
+                <div class="profile-avatar">🌷</div>
+
+
+                <label for="userName">
+                    O teu nome
+                </label>
+
+                <input
+                    type="text"
+                    id="userName"
+                    placeholder="Como gostarias de ser chamada?"
+                >
+
+
+                <label for="profilePeriod">
+                    Última menstruação
+                </label>
+
+                <input
+                    type="date"
+                    id="profilePeriod"
+                >
+
+
+                <label for="cycleInput">
+                    Duração média do ciclo (dias)
+                </label>
+
+                <input
+                    type="number"
+                    id="cycleInput"
+                    min="15"
+                    max="60"
+                    value="28"
+                >
+
+
+                <label for="periodInput">
+                    Duração média da menstruação (dias)
+                </label>
+
+                <input
+                    type="number"
+                    id="periodInput"
+                    min="1"
+                    max="15"
+                    value="5"
+                >
+
+  <button type="button" class="primary-button" onclick="saveProfile()">
+                    Guardar alterações
+                </button>
+<button onclick="exportPDF()" class="btn-primary">
+    📄 Exportar relatório PDF
+</button>
+              
+
+                <div class="privacy-box">
+                    🔒 Os teus registos são armazenados localmente neste dispositivo.
+                </div>
+
+            </div>
+
+
+            <!-- BACKUP AREA -->
+
+            <div class="content-card backup-area">
+
+                <h3>Segurança e cópias de segurança</h3>
+
+                <p>
+                    Guarda uma cópia dos teus dados para poderes recuperá-los
+                    quando necessário.
+                </p>
+
+
+                <button type="button" class="secondary-button" onclick="exportBackup()">
+                    💾 Exportar backup
+                </button>
+
+
+                <label for="backupFile">
+                    Recuperar backup
+                </label>
+
+                <input
+                    type="file"
+                    id="backupFile"
+                    accept=".json,application/json"
+                    onchange="importBackup(event)"
+                >
+
+                <small>
+                    Guarda o ficheiro de backup num local privado e seguro.
+                </small>
+
+            </div>
+
+
+            <!-- DELETE DATA -->
+
+            <div class="content-card">
+
+                <h3>Eliminar dados</h3>
+
+                <p>
+                    Esta ação elimina os registos guardados nesta aplicação.
+                </p>
+
+                <button type="button" class="danger-button" onclick="deleteData()">
+                    Apagar todos os meus dados
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 Female Cycle Pro · O teu bem-estar merece atenção. 💗
+            </p>
+
+            <small>
+                As previsões são estimativas e não substituem aconselhamento médico.
+                Não devem ser utilizadas como método contraceptivo.
+            </small>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST NOTIFICATIONS -->
+
+<div id="toast" class="toast"></div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>
